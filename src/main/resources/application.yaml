@@ -1,0 +1,22 @@
+spring:                            # bloc principal : toute la configuration propre à Spring
+  application:                     # informations sur l'application
+    name: coursunchk               # nom de l'appli, permet à d'autres services de l'identifier
+
+  # ===== Connexion à la base de données =====
+  datasource:
+    url: jdbc:mysql://localhost:3306/coursunchk?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: coursunchk
+    password: coursunchk
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ===== JPA / Hibernate =====
+  data:
+    web:
+      pageable:
+        max-page-size: 100         # empêche un client de demander des milliers de lignes d'un coup
+
+  jpa:                             # configuration de JPA (l'ORM qui transforme mes classes Java en tables)
+    open-in-view: false            # pas de requêtes SQL pendant la sérialisation JSON (les services renvoient des DTO)
+    show-sql: true                # affiche dans la console les requêtes SQL générées par Hibernate
+    hibernate:
+      ddl-auto: update
